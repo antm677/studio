@@ -15,14 +15,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
+  ChartConfig,
 } from '@/components/ui/chart';
-import { Bar, CartesianGrid, XAxis, BarChart as RechartsBarChart } from 'recharts';
 import { dummyChannels } from '@/lib/dummy-data';
 import ForecastTool from './_components/forecast-tool';
-import { ChartConfig } from '@/components/ui/chart';
+import { ChannelChart } from './_components/channel-chart';
 
 export default async function ChannelPage({ params }: { params: { id: string } }) {
   const channel = dummyChannels.find((c) => c.id === params.id);
@@ -128,23 +125,7 @@ export default async function ChannelPage({ params }: { params: { id: string } }
             <CardDescription>Daily view count for the past 30 days.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-[250px] w-full">
-              <RechartsBarChart data={chartData} accessibilityLayer>
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tickLine={false}
-                  tickMargin={10}
-                  axisLine={false}
-                  tickFormatter={(value) => value.slice(0, 3)}
-                />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="dot" />}
-                />
-                <Bar dataKey="views" fill="var(--color-views)" radius={4} />
-              </RechartsBarChart>
-            </ChartContainer>
+            <ChannelChart chartData={chartData} chartConfig={chartConfig} />
           </CardContent>
         </Card>
         
